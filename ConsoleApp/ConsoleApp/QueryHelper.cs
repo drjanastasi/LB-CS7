@@ -11,21 +11,39 @@ public class QueryHelper : IQueryHelper
     /// <summary>
     /// Get Deliveries that has payed
     /// </summary>
-    public IEnumerable<Delivery> Paid(IEnumerable<Delivery> deliveries) {
-        return deliveries.Where(d => d.Paid);
+    public IEnumerable<Delivery> Paid(IEnumerable<Delivery> deliveries) 
+    //TODO: Завдання 1
+    {
+        return deliveries
+            .Where(d => d.IsPayed);
     }
-     //TODO: Завдання 1
-    
+     
     // 
     /// <summary>
     /// Get Deliveries that now processing by system (not Canceled or Done)
     /// </summary>
-    public IEnumerable<Delivery> NotFinished(IEnumerable<Delivery> deliveries) => new List<Delivery>(); //TODO: Завдання 2
+    public IEnumerable<Delivery> NotFinished(IEnumerable<Delivery> deliveries) //TODO: Завдання 2
+    {
+        return deliveries
+            .Where(d => d.Status != DeliveryStatus.Done && d.status != DeliveryStatus.Canceled);
+    }
     
     /// <summary>
     /// Get DeliveriesShortInfo from deliveries of specified client
     /// </summary>
-    public IEnumerable<DeliveryShortInfo> DeliveryInfosByClient(IEnumerable<Delivery> deliveries, string clientId) => new List<DeliveryShortInfo>(); //TODO: Завдання 3
+    public IEnumerable<DeliveryShortInfo> DeliveryInfosByClient(IEnumerable<Delivery> deliveries, string clientId) //TODO: Завдання 3
+    {
+        return deliveries
+            .Where(d => d.ClientId == clientId)
+            .Select(d => new DeliveriesShortInfo
+            {
+                Id = d.id;
+                StartCity = d.StartCity;
+                EndCity = d.EndCity;
+                StartLoading = d.StartLoading;
+                EndLoading = d.EndLoading
+            });
+    }
     
     /// <summary>
     /// Get first ten Deliveries that starts at specified city and have specified type
