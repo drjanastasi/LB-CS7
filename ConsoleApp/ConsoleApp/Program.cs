@@ -4,6 +4,7 @@ using ConsoleApp.Model;
 using ConsoleApp.Model.Enum;
 using ConsoleApp.OutputTypes;
 
+
 var deliveries = JsonSerializer.Deserialize<List<Delivery>>(FileText("Dataset")) ?? throw new ArgumentException();
 QueryHelper helper = new QueryHelper();
 
@@ -64,3 +65,4 @@ void PrintResult(string text, bool result)
     Console.ForegroundColor = result ? ConsoleColor.Green : ConsoleColor.Red;
     Console.WriteLine(text + ":" + (result ? "Passed" : "Failed"));
 }
+

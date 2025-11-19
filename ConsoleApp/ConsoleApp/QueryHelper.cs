@@ -1,7 +1,9 @@
 ﻿using ConsoleApp.Model;
 using ConsoleApp.Model.Enum;
 using ConsoleApp.OutputTypes;
-
+using System;
+using System.Collections.Generic;
+using System.Linq;
 namespace ConsoleApp;
 
 public class QueryHelper : IQueryHelper
@@ -9,8 +11,12 @@ public class QueryHelper : IQueryHelper
     /// <summary>
     /// Get Deliveries that has payed
     /// </summary>
-    public IEnumerable<Delivery> Paid(IEnumerable<Delivery> deliveries) => new List<Delivery>(); //TODO: Завдання 1
-
+    public IEnumerable<Delivery> Paid(IEnumerable<Delivery> deliveries) {
+        return deliveries.Where(d => d.Paid);
+    }
+     //TODO: Завдання 1
+    
+    // 
     /// <summary>
     /// Get Deliveries that now processing by system (not Canceled or Done)
     /// </summary>
